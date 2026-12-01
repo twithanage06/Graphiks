@@ -1,9 +1,28 @@
 #include "tokeniser.hpp"
 #include <cstdio> 
 #include <string>
+#include <stdexcept>
 #include <vector>
 
 using namespace std;
+
+double stodCatcher(const string& text){
+    size_t used = 0;
+    double num;
+    try {
+        num = stod(text, &used);
+        if (used < text.length()){
+            throw runtime_error("Malformed number");
+        }
+    }
+    catch (std::invalid_argument&){
+        throw runtime_error("Expected a number but got text");
+    }
+    catch (std::out_of_range&){
+        throw runtime_error("Number out of range");
+    }
+    return num;
+}
 
 vector<Token> tokenise(const string& expression){
     vector<Token> tokens;
@@ -57,7 +76,7 @@ vector<Token> tokenise(const string& expression){
         else if (operator_flag) {
 
             if (!current_num.empty()) {
-                tokens.push_back({TokenType::Number, stod(current_num)});
+                tokens.push_back({TokenType::Number, stodCatcher(current_num)});
                 current_num.clear();
             }
 
@@ -90,7 +109,7 @@ vector<Token> tokenise(const string& expression){
         }
     }
     if (current_num.length() > 0){
-        tokens.push_back({TokenType::Number, stod(current_num)});
+        tokens.push_back({TokenType::Number, stodCatcher(current_num)});
         current_num.clear();
     }
     return tokens;
