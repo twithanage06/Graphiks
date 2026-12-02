@@ -21,9 +21,9 @@ void drawPixel(int x, int y, uint16_t colour) {
 
 void fillRect(int x, int y, int w, int h, uint16_t colour){
     for (int i = 0; i<h ; i++){
-        int column = y + i;
+        int row = y + i;
         for(int j=0; j<w; j++){
-            int row = x + j;
+            int column = x + j;
             drawPixel(row,column,colour);
         }
     }
@@ -48,9 +48,6 @@ void drawLine(int x0, int y0, int x1, int y1, uint16_t colour){
     int y = y0;
     int dx = x1 - x0;
     int dy = y1 - y0;
-    if (std::abs(dy) > std::abs(dx)){
-        steep = true;
-    }
     if (dy < 0){
         step = -1;
     }
