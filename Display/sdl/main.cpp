@@ -3,6 +3,7 @@
 
 
 int main(){
+    const int PITCH = SCREEN_WIDTH * sizeof(uint16_t);
     if (!SDL_Init(SDL_INIT_VIDEO)){
         SDL_Log("Init Failed: %s", SDL_GetError());
         return 1;
@@ -19,6 +20,7 @@ int main(){
         SDL_Log("Renderer failed: %s", SDL_GetError());
         return 1;
     }
+    SDL_SetRenderVSync(renderer, 1);
 
     SDL_Texture* texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_RGB565, SDL_TEXTUREACCESS_STREAMING, SCREEN_WIDTH, SCREEN_HEIGHT);
     if (texture == nullptr) {
@@ -27,12 +29,9 @@ int main(){
     }
     SDL_SetTextureScaleMode(texture, SDL_SCALEMODE_NEAREST);
 
-    for (int x=0; x<SCREEN_WIDTH; x++){
-        for (int y=0; y<SCREEN_HEIGHT; y++){
-            framebuffer[y][x] = 0xF800;
-        }
-    }
+    drawLine(10, 10, 50, 200, rgb565(255,0,0));
 
+    
     bool running = true;
     while (running){
         SDL_Event event;
@@ -41,10 +40,15 @@ int main(){
                 running = false;
             }
         }
+        SDL_UpdateTexture(texture, nullptr, framebuffer, PITCH);
+        SDL_RenderTexture(renderer, texture, nullptr, nullptr);
+        SDL_RenderPresent(renderer);
     }
 
 
+    SDL_DestroyTexture(texture);
+    SDL_DestroyRenderer(renderer);
+    SDL_DestroyWindow(window);
+    SDL_Quit();
     return 0;
-
-
 }
