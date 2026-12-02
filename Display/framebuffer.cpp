@@ -24,7 +24,7 @@ void fillRect(int x, int y, int w, int h, uint16_t colour){
         int row = y + i;
         for(int j=0; j<w; j++){
             int column = x + j;
-            drawPixel(row,column,colour);
+            drawPixel(column,row,colour);
         }
     }
 }

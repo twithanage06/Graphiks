@@ -29,7 +29,7 @@ int main(){
     }
     SDL_SetTextureScaleMode(texture, SDL_SCALEMODE_NEAREST);
 
-    drawLine(10, 10, 50, 200, rgb565(255,0,0));
+    fillRect(10, 10, 50, 200, rgb565(255,0,0));
 
     
     bool running = true;
