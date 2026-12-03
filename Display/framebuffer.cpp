@@ -4,7 +4,6 @@
 #include <utility>
 #include <cstdlib>
 
-
 uint16_t framebuffer[SCREEN_HEIGHT][SCREEN_WIDTH];
 
 const uint8_t font[95][12] = {
@@ -173,7 +172,10 @@ void drawLine(int x0, int y0, int x1, int y1, uint16_t colour){
 }
 
   
-void drawChar(int x, int y, char c, uint16_t colour){
+void drawChar(int x, int y, char c, uint16_t colour, uint16_t bg){
+    if (c < ' ' || c > '~') {
+        return;
+    }
     const uint8_t* glyph = font[c-32];
 
     for (int j = 0; j < 12; j++){ 
@@ -181,16 +183,19 @@ void drawChar(int x, int y, char c, uint16_t colour){
             if (glyph[j] & (0x80 >> i)) {
                 drawPixel(x + i, y + j, colour);
             }
+            else{
+                drawPixel(x + i, y + j, bg);
+            }
         }
     }
 }
 
-void drawText(int x, int y, const char* text, uint16_t colour){
+void drawText(int x, int y, const char* text, uint16_t colour, uint16_t bg){
     for (int i=0; text[i] != '\0'; i++){
-        drawChar(x, y, text[i], colour);
+        drawChar(x, y, text[i], colour, bg);
         x += 6;
     }
 }
-void clearRect(){
-    fillRect(0,0,SCREEN_WIDTH,SCREEN_HEIGHT,rgb565(255, 255, 255));
+void clearScreen(const uint16_t bg){
+    fillRect(0,0,SCREEN_WIDTH,SCREEN_HEIGHT,bg);
 }
