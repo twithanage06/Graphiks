@@ -28,10 +28,7 @@ int main(){
         return 1;
     }
     SDL_SetTextureScaleMode(texture, SDL_SCALEMODE_NEAREST);
-
-
-
-    
+    drawText(10, 10, "30@ + 2 * ( 8 / 2 ) ^ 3 - a", rgb565(255, 255, 255));
     bool running = true;
     while (running){
         SDL_Event event;

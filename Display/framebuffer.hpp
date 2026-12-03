@@ -10,4 +10,5 @@ void drawPixel(int x, int y, uint16_t colour);
 void fillRect(int x, int y, int w, int h, uint16_t colour);
 void drawLine(int x0, int y0, int x1, int y1, uint16_t colour);
 void drawChar(int x, int y, char c, uint16_t colour);
+void drawText(int x, int y, const char* text, uint16_t colour);
 void clearRect();
